@@ -1,0 +1,80 @@
+/* Runs to the right edge of the screen. The padding below makes room for a scrollbar and the
+   focus ring; the negative margin gives that space back. */
+.trending-list {
+  display: flex;
+  gap: 16px;
+  margin: 16px calc(-1 * var(--gutter-end)) -12px 0;
+  padding: 0 var(--gutter-end) 12px 0;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 0 var(--gutter-end);
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.2s;
+}
+
+/* The design shows no scrollbar; a mouse still needs one to reach the last shows */
+.trending-list:hover,
+.trending-list:focus-within {
+  scrollbar-color: var(--color-muted) transparent;
+}
+
+.trending-list__item {
+  flex: none;
+  width: min(240px, 100%);
+  scroll-snap-align: start;
+}
+
+.trending-list__photo {
+  display: grid;
+  min-height: 140px;
+}
+
+.trending-list__photo picture {
+  position: absolute;
+  inset: 0;
+}
+
+/* Above the Play effect, as in the design; the pointer goes through to the photo */
+.trending-list__info {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  align-self: end;
+  padding: 14px 16px;
+  background-image: linear-gradient(rgb(0 0 0 / 0%), rgb(0 0 0 / 75%));
+  font-size: var(--text-trending-meta);
+}
+
+.trending-list__title {
+  font-size: var(--text-trending-title);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading);
+}
+
+@media (width >= 48em) {
+  .trending-list {
+    gap: 40px;
+    margin-top: 24px;
+  }
+
+  .trending-list__item {
+    width: min(470px, 100%);
+  }
+
+  .trending-list__photo {
+    min-height: 230px;
+  }
+
+  .trending-list__info {
+    padding: 21.5px 24px;
+  }
+
+  .trending-list .show-meta__category {
+    gap: 6px;
+  }
+
+  .trending-list .bookmark-button {
+    right: 24px;
+  }
+}
