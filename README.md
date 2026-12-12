@@ -46,7 +46,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [My solutions on Frontend Mentor](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Solution URL: [My solution on Frontend Mentor](https://www.frontendmentor.io/solutions/entertainment-app-in-react-ts-search-in-the-url-saved-bookmarks-sWmmiPGRVl)
 - Repository URL: [github.com/Avi-E-Koenig/entertainment-web-app](https://github.com/Avi-E-Koenig/entertainment-web-app)
 - Live Site URL: [entertainment-web-app-lilac.vercel.app](https://entertainment-web-app-lilac.vercel.app/)
 
