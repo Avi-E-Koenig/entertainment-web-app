@@ -1,7 +1,11 @@
-import { screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { renderApp } from '../../test/renderApp';
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 const follow = (name: string) => userEvent.click(screen.getByRole('link', { name }));
 
@@ -39,12 +43,14 @@ test('a search stays behind when the page changes', async () => {
   expect(screen.getByRole('searchbox')).toHaveValue('');
 });
 
-test('a search still being typed does not follow to the next page', async () => {
+test('a search still being typed does not follow to the next page', () => {
+  vi.useFakeTimers();
   const router = renderApp('/movies');
-  await userEvent.type(screen.getByRole('searchbox'), 'earth');
-  await follow('TV series');
+  fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'earth' } });
+  fireEvent.click(screen.getByRole('link', { name: 'TV series' }));
+  expect(router.state.location.pathname).toBe('/tv-series');
 
-  await new Promise((resolve) => setTimeout(resolve, 300)); // longer than the typing pause
+  act(() => vi.advanceTimersByTime(1000)); // well past the typing pause
   expect(router.state.location.search).toBe('');
 });
 
