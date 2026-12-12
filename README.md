@@ -21,6 +21,7 @@ This is a solution to the [Entertainment web app challenge on Frontend Mentor](h
   - [What I learned](#what-i-learned)
   - [Checks](#checks)
   - [Continued development](#continued-development)
+  - [Useful resources](#useful-resources)
   - [AI Collaboration](#ai-collaboration)
 - [Author](#author)
 
@@ -119,7 +120,7 @@ TrendingList                Photo + BookmarkButton + ShowMeta + title, in a row
 
 ### Keyboard and screen reader behaviour
 
-- **A bookmark is a toggle button** with a fixed name ("Bookmark Beyond Earth") and `aria-pressed`.
+- **A bookmark is a toggle button** with a fixed name ("Bookmark Beyond Earth") and `aria-pressed`. The name doesn't change to "Remove bookmark", because "Remove bookmark, pressed" would state the opposite of what is true.
 - **Removing a bookmark on the bookmarks page removes the button you just pressed.** Focus moves to the next show, or to the page heading after the last one, and a live region says which show was removed.
 - **The number of results is announced** as the search changes.
 - **A new page gets focus on its heading**, every page has its own title, and a skip link jumps over the navigation.
@@ -177,6 +178,13 @@ TrendingList                Photo + BookmarkButton + ShowMeta + title, in a row
 - Add the bonus: accounts, with the login and sign-up screens, and bookmarks stored on a server.
 - Ship the photos as AVIF or WebP. Lighthouse estimates 278 KB less on desktop.
 - Give every show a page of its own, so that Play has somewhere to go.
+
+### Useful resources
+
+- [ARIA button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/): why the label of a toggle button stays the same.
+- [ARIA live regions](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions) on MDN: what `aria-live` and `aria-atomic` promise. What a screen reader does with them is worth testing.
+- [Storing information from previous renders](https://react.dev/reference/react/useState#storing-information-from-previous-renders) in the React docs: the pattern behind the "removed from bookmarks" message and the search field.
+- [View transitions in React Router](https://reactrouter.com/how-to/view-transitions): the `viewTransition` prop.
 
 ### AI Collaboration
 
