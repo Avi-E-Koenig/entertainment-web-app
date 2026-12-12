@@ -1,0 +1,10 @@
+.bookmarks__group + .bookmarks__group {
+  margin-top: var(--space-section);
+}
+
+/* The design puts these two groups closer together on tablets only */
+@media (48em <= width < 64em) {
+  .bookmarks__group + .bookmarks__group {
+    margin-top: 32px;
+  }
+}
