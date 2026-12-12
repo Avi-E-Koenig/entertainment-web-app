@@ -1,0 +1,15 @@
+.search-page__content {
+  margin-top: 24px;
+}
+
+@media (width >= 48em) {
+  .search-page__content {
+    margin-top: 32px;
+  }
+}
+
+@media (width >= 64em) {
+  .search-page__content {
+    margin-top: 40px;
+  }
+}
