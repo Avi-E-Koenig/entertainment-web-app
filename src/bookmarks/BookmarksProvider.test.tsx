@@ -5,7 +5,11 @@ import { shows } from '../shows';
 import BookmarksProvider from './BookmarksProvider';
 import { useBookmarks } from './bookmarks';
 
-afterEach(() => vi.restoreAllMocks());
+// The shared setup clears the storage too. It's repeated here because these tests write to it directly.
+afterEach(() => {
+  vi.restoreAllMocks();
+  localStorage.clear();
+});
 
 /** Lists the bookmarked titles and toggles one show per button. */
 function Probe() {
