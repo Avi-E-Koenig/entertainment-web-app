@@ -1,0 +1,9 @@
+.not-found {
+  display: grid;
+  gap: 16px;
+}
+
+.not-found a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
