@@ -1,0 +1,31 @@
+.bookmark-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgb(16 20 30 / 50%);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+@media (hover: hover) {
+  .bookmark-button:hover {
+    background-color: var(--color-text);
+    color: var(--color-page);
+  }
+}
+
+@media (width >= 48em) {
+  .bookmark-button {
+    top: 16px;
+    right: 16px;
+  }
+}
