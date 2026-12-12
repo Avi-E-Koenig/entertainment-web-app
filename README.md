@@ -1,125 +1,191 @@
-# Frontend Mentor - Entertainment web app
+# Frontend Mentor - Entertainment web app solution
 
-![Design preview for the Entertainment web app coding challenge](./preview.jpg)
+This is a solution to the [Entertainment web app challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/entertainment-web-app-J-UhgAW1X). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for purchasing this premium Frontend Mentor coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [Running it locally](#running-it-locally)
+  - [Component breakdown](#component-breakdown)
+  - [Where the state lives](#where-the-state-lives)
+  - [Routing and hosting](#routing-and-hosting)
+  - [How the CSS is organised](#how-the-css-is-organised)
+  - [Keyboard and screen reader behaviour](#keyboard-and-screen-reader-behaviour)
+  - [Where I differ from the design](#where-i-differ-from-the-design)
+  - [What tripped me up](#what-tripped-me-up)
+  - [What I learned](#what-i-learned)
+  - [Checks](#checks)
+  - [Continued development](#continued-development)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects. These premium challenges are perfect portfolio pieces, so please feel free to use what you create in your portfolio to show others.
+## Overview
 
-**To do this challenge, you need a strong understanding of HTML, CSS, and JavaScript.**
+A browser for 29 movies and TV series: four pages, a search on each of them, and bookmarks that are still there on the next visit. Built in React as the last project of Frontend Mentor's JavaScript frameworks and libraries path. It is a front-end app: the optional back end and the login and sign-up screens are not part of it.
 
-## The challenge
+### The challenge
 
-Your challenge is to build out this entertainment web application and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-We provide the data in a local `data.json` file, so use that to populate the content on the first load. If you want to take it up a notch, feel free to build this as a full-stack application!
-
-Your users should be able to:
+Users should be able to:
 
 - View the optimal layout for the app depending on their device's screen size
 - See hover states for all interactive elements on the page
 - Navigate between Home, Movies, TV Series, and Bookmarked Shows pages
 - Add/Remove bookmarks from all movies and TV series
 - Search for relevant shows on all pages
-- **Bonus**: Build this project as a full-stack application
-- **Bonus**: If you're building a full-stack app, we provide authentication screen (sign-up/login) designs if you'd like to create an auth flow
 
-### Expected Behaviour
+### Screenshot
 
-- General
-  - The navigation menu should be fixed to the left for larger screens. Use the "Desktop - Home" page in the design as a visual reference.
-- Home
-  - The trending section should scroll sideways to reveal other trending shows
-  - Any search input should search through all shows (i.e. all movies and TV series)
-- Movies
-  - This page should only display shows with the "Movie" category
-  - Any search input should search through all movies
-- TV Series
-  - This page should only display shows with the "TV Series" category
-  - Any search input should search through all TV series
-- Bookmarked Shows
-  - This page should display all bookmarked shows from both categories
-  - Any search input should search through all bookmarked shows
+![The home page at 1440px: a navigation column on the left, a search field, a row of large trending photos that runs off the right edge, and a four-column grid of recommended shows. The first one is hovered and shows a Play button](./screenshots/desktop.jpg)
 
-### Want some support on the challenge?
+<img src="./screenshots/mobile.jpg" alt="The bookmarks page on a 375px phone: a navigation bar, a search field and the bookmarked movies in two columns" width="375">
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+### Links
 
-## Where to find everything
+- Solution URL: [My solutions on Frontend Mentor](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Repository URL: [github.com/Avi-E-Koenig/entertainment-web-app](https://github.com/Avi-E-Koenig/entertainment-web-app)
+- Live Site URL: [entertainment-web-app-lilac.vercel.app](https://entertainment-web-app-lilac.vercel.app/)
 
-Your task is to build out the project to the design file provided. You can download the Figma design file on the platform. **Please be sure not to share it with anyone else.** The design download comes with a `README.md` file as well to help you get set up.
+## My process
 
-All the required assets for this project are in the `/assets` folder. The assets are already exported for the correct screen size and optimized. Some images are reusable at multiple screen sizes. So if you don't see an image in a specific folder, it will typically be in another folder for that page.
+Colours, type, spacing and states come from the Figma file. The build was pixel-compared with its frames for the home, search, movies, TV series and bookmarks pages at 375px, 768px and 1440px.
 
-The design system in the design file will give you more information about the various colors, fonts, and styles used in this project. Our fonts always come from [Google Fonts](https://fonts.google.com/).
+### Built with
 
-## Using AI coding assistants
+- React 19 and TypeScript (strict), built with Vite
+- React Router 8, the only runtime dependency besides React
+- Plain CSS: one stylesheet imported per component, BEM class names, design tokens as custom properties
+- Vitest and Testing Library (45 tests, most of them through the real routes)
+- oxlint, Stylelint (standard config) and Prettier
+- Outfit, self-hosted as one variable font file
+- Vercel
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+### Running it locally
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+```bash
+npm ci
+npm run dev      # Vite dev server
+npm test         # Vitest
+npm run build    # tsc -b, then vite build into dist/
+```
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+### Component breakdown
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+```text
+Layout                      holds the bookmarks; focus and scroll on navigation
+├─ Header                   logo, navigation, avatar: a bar or a fixed column
+└─ <Outlet>                 the pages
+   ├─ HomePage              TrendingList + ShowGrid
+   ├─ CategoryPage          Movies and TV Series, one component
+   ├─ BookmarksPage         one ShowGrid per category
+   └─ NotFoundPage
 
-## Building your project
+SearchPage                  what the first three share: title, SearchField, results
+ShowGrid → ShowCard         Photo + BookmarkButton + ShowMeta + title
+TrendingList                Photo + BookmarkButton + ShowMeta + title, in a row
+```
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+- **`SearchPage` is the piece that keeps the pages small.** A page passes its shows and its normal content. `SearchPage` owns the field and swaps the content for results, so "search only this page's shows" is one prop, not four implementations.
+- **`Photo` is shared by both kinds of card** and contains the Play effect. The cards decide what sits on top of it.
+- The search itself is a pure function in [`src/shows.ts`](./src/shows.ts).
 
-1. Separate the `starter-code` from the rest of this project and rename it to something meaningful for you. Initialize the codebase as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/). **⚠️ IMPORTANT ⚠️: There are already a couple of `.gitignore` files in this project. Please do not remove them or change the content of the files. If you create a brand new project, please use the `.gitignore` files provided in your new codebase. This is to avoid the accidental upload of the Figma design file to GitHub. With these premium challenges, please be sure not to share the Figma design file in your GitHub repo. Thanks!**
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+### Where the state lives
 
-## Deploying your project
+| State            | Lives in                               | Why                                                                             |
+| ---------------- | -------------------------------------- | ------------------------------------------------------------------------------- |
+| Shows            | a module constant, from `data.json`    | imported at build time, so there is no request to wait for or to fail           |
+| Bookmarks        | a context in `Layout` + `localStorage` | cards on every page read and change them                                        |
+| Search           | the URL (`/movies?search=earth`)       | survives a reload, can be shared, and Back restores it                          |
+| Text being typed | `SearchField`                          | the URL follows after a 200ms pause, because Safari limits how often it changes |
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+**Only the changes to the bookmarks are stored**, as `{ "dogs": false, "beyond-earth": true }`, and merged over the data on every read. Storing the full list would freeze today's defaults: a show added to the data later, already bookmarked, would never show up as such.
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+### Routing and hosting
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+- **Real URLs** for every page. With client-side routing the server has no file for `/movies`, so [`vercel.json`](./vercel.json) answers every path with `index.html`.
+- **The app has to own "not found"**, since the server no longer can.
+- **Searching replaces the history entry** instead of adding one, so Back leaves the page rather than undoing letters. Changing the page drops the search, because each page searches something else.
 
-## Create a custom `README.md`
+### How the CSS is organised
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+- [`src/styles/global.css`](./src/styles/global.css) holds the tokens, a small reset and the focus ring. The type sizes and page margins change there per breakpoint (48em and 64em), so most components need no media query for them.
+- **The grid counts its own columns:** `repeat(auto-fill, minmax(min(15rem, 100%), 1fr))` gives the design's four on its desktop, and fewer, wider cards when the text is larger.
+- **Hover effects sit inside `@media (hover: hover)`**, so a tap on a phone doesn't leave one behind.
+- Page changes cross-fade with the View Transitions API, through React Router's `viewTransition` prop. That is an addition to the design, and it is off for visitors who prefer reduced motion.
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+### Keyboard and screen reader behaviour
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+- **A bookmark is a toggle button** with a fixed name ("Bookmark Beyond Earth") and `aria-pressed`.
+- **Removing a bookmark on the bookmarks page removes the button you just pressed.** Focus moves to the next show, or to the page heading after the last one, and a live region says which show was removed.
+- **The number of results is announced** as the search changes.
+- **A new page gets focus on its heading**, every page has its own title, and a skip link jumps over the navigation.
+- **Tabbing through the trending bookmarks scrolls the row.** It needs no tab stop of its own.
 
-## Submitting your solution
+### Where I differ from the design
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+- **Play is a hover effect, not a button.** There is no video behind it, and a focusable button that does nothing would mislead keyboard and screen reader users. It is hidden from both.
+- **The shows are in the data's order.** The Movies, TV Series and Bookmarks frames use an order of their own, and a few years and ratings in them differ from `data.json`.
+- **Empty states** aren't designed. They use the existing heading style: "No bookmarked shows yet." and "Found 0 results for ‘…’".
+- **A thin scrollbar appears under the trending row** while the pointer or focus is in it. A mouse without a sideways wheel has no other way to reach the last shows.
+- **Contrast passes WCAG AA** on every plain background. Over the trending photos I kept the design's gradient. The weakest text is the line "2019 • Movie • PG" over Beyond Earth on phones, with 4.36:1 measured at the 5th percentile of its pixels (4.5:1 is the target).
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+### What tripped me up
 
-**⚠️ IMPORTANT ⚠️: With these premium challenges, please be sure not to upload the Figma design file to GitHub when you're submitting to the platform and sharing it around. If you've created a brand new project, the easiest way to do that is to copy across the `.gitignore` provided in this starter project.**
+**Text that changes in place can be silent.** The results heading sits in an `aria-live` region. In a run with the Orca screen reader, "Found 2 results for ‘earth’" was read, but one more letter, which turned it into 0 results, was not. React had only changed the text inside the same heading. A `key` with the text makes React replace the heading, and Orca then reads every change:
 
-## Sharing your solution
+```tsx
+<div aria-live="polite" aria-atomic="true">
+  {searchedFor && (
+    <h2 className="heading" key={found}>
+      {found}
+    </h2>
+  )}
+</div>
+```
 
-There are multiple places you can share your solution:
+**Moving focus wasn't enough either.** After removing a bookmark, focus landed on the next show, but Orca stayed silent in some runs. My first guess, that the focus moved too early, was wrong: a delay made it worse. Saying what happened ("Dogs removed from bookmarks") fixed it, and it is the more useful message anyway.
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community).
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+**A quarter of a pixel adds up.** 13px text at 125% line height is 16.25px high. Figma draws 16px. Over the rows of the phone layout, such fractions moved the last card by 9px. `line-height: round(1.25em, 1px)` matches Figma.
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback.
+### What I learned
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+**Composition replaces configuration.** `SearchPage` doesn't need to know what a page looks like without a search. It takes that content as `children`, so it has no options for trending rows or bookmark groups:
 
-## Got feedback for us?
+```tsx
+<SearchPage title="Movies" searchLabel="Search for movies" shows={movies}>
+  <ShowGrid shows={movies} cardHeadingLevel={2} />
+</SearchPage>
+```
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+**`:has()` settles which hover wins.** The design shows either the Play effect or the bookmark's hover, never both: `.photo:hover:not(:has(button:hover))`.
 
-**Have fun building!** 🚀
+### Checks
+
+- Pixel comparison with the Figma frames: 0.3% to 1.7% of pixels differ on the home and search pages at all three widths, mostly text anti-aliasing. The other pages line up the same way, with the shows in a different order.
+- axe-core: no violations on the live site at 375px and 1440px for the home, movies, bookmarks, search and not-found pages.
+- Chromium, Firefox and WebKit on the live site: deep links and reloads, tab order, searching and Back, bookmarks after a reload, and removing every bookmark by keyboard.
+- A scripted run with the Orca screen reader (Linux, Chromium) through the navigation, a search and the bookmarks page, checking what it says at each step.
+- No sideways scrolling from 320px to 2560px, nor at 200% text size.
+- Lighthouse on the live site: performance 99 on mobile and 100 on desktop, accessibility and SEO 100.
+
+### Continued development
+
+- Add the bonus: accounts, with the login and sign-up screens, and bookmarks stored on a server.
+- Ship the photos as AVIF or WebP. Lighthouse estimates 278 KB less on desktop.
+- Give every show a page of its own, so that Play has somewhere to go.
+
+### AI Collaboration
+
+I used [Claude Code](https://claude.com/claude-code) as a pair programmer:
+
+- I chose the scope (no accounts), React Router with Vercel, Play as a hover effect only, and the empty states. Claude imported the Figma file, read the values from it, and drafted the components, styles, tests and this README.
+- Scripted checks compared the build with the Figma frames, ran axe-core and Orca, swept the screen sizes, and ran the flows above in three browser engines.
+
+## Author
+
+- Frontend Mentor - [@Avi-E-Koenig](https://www.frontendmentor.io/profile/Avi-E-Koenig)
+- GitHub - [@Avi-E-Koenig](https://github.com/Avi-E-Koenig)
