@@ -1,0 +1,35 @@
+.layout__main {
+  padding: 24px var(--gutter-end) 24px var(--gutter-start);
+}
+
+.layout__main:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 2;
+  top: 8px;
+  left: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-photo);
+  background-color: var(--color-text);
+  color: var(--color-page);
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
+
+@media (width >= 48em) {
+  .layout__main {
+    padding-block: 32px 40px;
+  }
+}
+
+@media (width >= 64em) {
+  .layout__main {
+    padding-block: 64px;
+  }
+}
