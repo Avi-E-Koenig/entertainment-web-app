@@ -1,0 +1,30 @@
+/* As many columns as fit: 2 on the design's phone, 3 on its tablet, 4 on its desktop.
+   The minimum is in rem, so larger text gets fewer, wider cards. */
+.show-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(8.125rem, 100%), 1fr));
+  gap: 16px 15px;
+  margin-top: 24px;
+}
+
+/* Large phones: wide enough to keep "2016 • TV Series • 18+" on one line */
+@media (width >= 30em) {
+  .show-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(10rem, 100%), 1fr));
+  }
+}
+
+@media (width >= 48em) {
+  .show-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(12.5rem, 100%), 1fr));
+    gap: 24px 30px;
+  }
+}
+
+@media (width >= 64em) {
+  .show-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+    column-gap: 40px;
+    margin-top: 32px;
+  }
+}
