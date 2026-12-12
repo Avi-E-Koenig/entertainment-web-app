@@ -1,0 +1,63 @@
+.search-field {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  cursor: text;
+}
+
+.search-field svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+/* The line sits below the text without taking space: the field keeps its height when it appears */
+.search-field__input {
+  flex: 1;
+  min-width: 0;
+  margin-block: -8px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  outline: none;
+  background: none;
+  caret-color: var(--color-accent);
+  font-size: var(--text-search);
+  font-weight: var(--weight-light);
+  line-height: 1.25;
+  appearance: none;
+  transition: border-color 0.2s;
+}
+
+.search-field__input:focus {
+  border-color: var(--color-muted);
+  box-shadow: none;
+}
+
+.search-field__input::placeholder {
+  color: var(--color-text-faint);
+  opacity: 1;
+}
+
+@media (width >= 48em) {
+  .search-field {
+    gap: 24px;
+  }
+
+  .search-field svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .search-field__input {
+    margin-block: -11px;
+    padding-block: 10px;
+  }
+}
+
+@media (width >= 64em) {
+  .search-field__input {
+    padding-inline: 8px;
+  }
+}
